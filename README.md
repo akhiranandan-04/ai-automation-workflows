@@ -76,33 +76,6 @@ Integrating artificial intelligence into business workflows drives measurable or
 *   **Faster, Data-Driven Decision-Making:** Leverages real-time data processing and analysis to make instant routing, triaging, and booking choices.
 *   **Personalization at Scale:** Delivers tailored notifications, contextual support, and specialized follow-ups to large audiences automatically.
 
----
-
-## 🌟 Featured Project: AI-Powered Appointment Booking Telegram Bot
-
-### [📂 Go to Project Folder](file:///c:/Users/kaith/Downloads/AAW%20Projects/Appointment-Booking-Telegram-Bot)
-
-An intelligent, conversational scheduling assistant that connects patients with doctors. It runs on a multi-model AI agent architecture that understands symptoms, checks real-time doctor availability on **Google Calendar**, and books slots autonomously.
-
-#### 🤖 Chat Experience (Demo)
-<p align="center">
-  <img src="Appointment-Booking-Telegram-Bot/assets/telegram_chat_start.jpg" width="380" alt="Chat Onboarding" />
-  <img src="Appointment-Booking-Telegram-Bot/assets/telegram_chat_end.jpg" width="380" alt="Chat Confirmation" />
-</p>
-
-#### ⚙️ n8n Workflow Architecture
-The workflow is designed as an agentic system in **n8n**, utilizing LangChain tools to read and write directly to Google Calendar based on conversational contexts.
-<p align="center">
-  <img src="Appointment-Booking-Telegram-Bot/assets/n8n_workflow.png" width="100%" alt="n8n Workflow Diagram" />
-</p>
-
-#### 🔑 Key Business Outcomes
-*   **100% Autonomous Scheduling:** Replaces manual booking agents, operating 24/7.
-*   **Intelligent Triaging:** Uses Gemini/Groq LLMs to understand patient symptoms (e.g., flu, fever) and routes them to the correct specialist.
-*   **Zero Double-Bookings:** Performs live calendar lookups prior to confirming any appointment.
-
----
-
 ## 📋 Business Automation Blueprints (In Development)
 
 Below are the upcoming automation modules being built in this repository to address standard enterprise bottlenecks:
