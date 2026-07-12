@@ -1,0 +1,251 @@
+{
+  "name": "appointment booking telegram bot",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "id": "telegram-trigger-node-id",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1,
+      "position": [
+        380,
+        240
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "telegram-api-credentials-id",
+          "name": "Telegram Bot API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.message.text }}",
+        "options": {
+          "systemMessage": "You are a friendly scheduling assistant for Meadowbrook Family Clinic. Your job is to help patients book appointments. \nFirst, greet them and ask how you can help.\nIf they mention symptoms, note them down and ask for their full name, phone number, email, and date of birth.\nOnce you have their details, use the calendar tools to check for availability and book the slot. Be concise and professional."
+        }
+      },
+      "id": "ai-agent-node-id",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.4,
+      "position": [
+        600,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "gemini-1.5-pro",
+        "options": {}
+      },
+      "id": "gemini-model-node-id",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        450,
+        420
+      ],
+      "credentials": {
+        "googleApi": {
+          "id": "google-gemini-credentials-id",
+          "name": "Google Gemini API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "llama3-70b-8192",
+        "options": {}
+      },
+      "id": "groq-model-node-id",
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        580,
+        450
+      ],
+      "credentials": {
+        "groqApi": {
+          "id": "groq-api-credentials-id",
+          "name": "Groq Cloud API"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "simple-memory-node-id",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memorySimple",
+      "typeVersion": 1,
+      "position": [
+        700,
+        430
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "calendarId": "primary",
+        "start": "={{ $parameter.start }}",
+        "end": "={{ $parameter.end }}",
+        "additionalFields": {
+          "description": "Booked by Appointment Telegram Bot.",
+          "summary": "Appointment Booking"
+        }
+      },
+      "id": "create-event-tool-node-id",
+      "name": "Create an event in Google Calendar",
+      "type": "@n8n/n8n-nodes-langchain.toolGoogleCalendar",
+      "typeVersion": 1,
+      "position": [
+        820,
+        400
+      ],
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "google-calendar-credentials-id",
+          "name": "Google Calendar API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "getAvailability",
+        "calendarId": "primary",
+        "timeMin": "={{ $parameter.timeMin }}",
+        "timeMax": "={{ $parameter.timeMax }}",
+        "additionalFields": {}
+      },
+      "id": "get-availability-tool-node-id",
+      "name": "Get availability in a calendar in Google Calendar",
+      "type": "@n8n/n8n-nodes-langchain.toolGoogleCalendar",
+      "typeVersion": 1,
+      "position": [
+        950,
+        380
+      ],
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "google-calendar-credentials-id",
+          "name": "Google Calendar API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $db.message.chat.id || $node['Telegram Trigger'].json.message.chat.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "id": "telegram-send-node-id",
+      "name": "Send a text message",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1150,
+        240
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "telegram-api-credentials-id",
+          "name": "Telegram Bot API"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create an event in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get availability in a calendar in Google Calendar": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionTimeout": 3600
+  },
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "active": false
+}
