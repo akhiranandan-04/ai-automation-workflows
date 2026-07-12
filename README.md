@@ -48,6 +48,10 @@ I specialize in building custom, API-first automations using modern tools and fr
 
 To build end-to-end autonomous solutions, I leverage a wide range of intelligent technologies:
 
+<p align="center">
+  <img src="assets/technologies_used.jpg" width="100%" alt="Technologies Used In AI Workflow Automation" />
+</p>
+
 *   **Generative AI:** Creating dynamic content, drafting automated email replies, and generating custom responses based on user queries.
 *   **Large Language Models (LLMs):** Powering conversational reasoning, understanding context, and executing complex decision-making trees.
 *   **No-Code AI Platforms:** Orchestrating workflows and managing data flows rapidly and reliably via n8n, Make.com, or Zapier.
@@ -61,6 +65,10 @@ To build end-to-end autonomous solutions, I leverage a wide range of intelligent
 ## 📈 Key Benefits of AI Workflow Automation
 
 Integrating artificial intelligence into business workflows drives measurable organizational benefits:
+
+<p align="center">
+  <img src="assets/key_benefits.png" width="100%" alt="Key Benefits of AI Workflow Automation" />
+</p>
 
 *   **Improved Productivity & Efficiency:** Automates repetitive tasks, allowing teams to shift focus from manual data entry to core strategic work.
 *   **Greater Accuracy & Consistency:** Minimizes human errors in data validation, CRM updating, and cross-platform information syncs.
