@@ -80,6 +80,10 @@ Integrating artificial intelligence into business workflows drives measurable or
 
 Below are the upcoming automation modules being built in this repository to address standard enterprise bottlenecks:
 
+<p align="center">
+  <img src="assets/business_automation_blueprints.png" width="100%" alt="Business Automation Blueprints" />
+</p>
+
 ### 1. 🎙️ Voice Agents & Call Automation
 *   **Use Case:** AI voice assistants for inbound customer support or outbound lead qualification.
 *   **Tech Stack:** Twilio, Vapi / Retell AI, Gemini, Make.com.
