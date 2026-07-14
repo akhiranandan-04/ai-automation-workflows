@@ -4,16 +4,14 @@ An autonomous job search, evaluation, and application tracking pipeline built us
 
 ---
 
-## 📸 Workflow & Execution Screenshots
+## 📸 Demo & User Experience
 
 Below is the n8n execution workflow showing the complete data flow, along with the Google Sheet database tracking the generated cover letters and application statuses.
 
 <p align="center">
-  <img src="assets/workflow_screenshot.jpg" width="100%" alt="n8n Workflow Execution" />
-</p>
-
-<p align="center">
-  <img src="assets/google_sheets_output.jpg" width="100%" alt="Google Sheets Job Listings Database" />
+  <img src="assets/n8n_workflow.png" width="100%" alt="n8n Workflow Execution" />
+  <br><br>
+  <img src="assets/google_sheets_output.png" width="100%" alt="Google Sheets Job Listings Database" />
 </p>
 
 ---
