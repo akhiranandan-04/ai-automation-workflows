@@ -23,6 +23,13 @@ ai-automation-workflows/
 │       ├── telegram_chat_start.jpg        # User onboarding flow
 │       └── telegram_chat_end.jpg          # Appointment confirmation flow
 │
+├── 💼 Automated-Job-Application-System/       # AI-powered job search, resume evaluation & tracking database
+│   ├── README.md                          # Project-specific documentation
+│   ├── workflow.json                      # Importable n8n workflow file
+│   └── assets/                            # Project screenshots and diagrams
+│       ├── workflow_screenshot.jpg        # Visual execution of the n8n logic
+│       └── google_sheets_output.jpg       # Google Sheets database tracking results
+│
 └── 🛠️ [Upcoming Projects]                 # Core business automation blueprints
     ├── CRM-Data-Synchronization/
     ├── Voice-Agents-Call-Automation/

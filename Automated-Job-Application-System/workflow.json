@@ -1,0 +1,552 @@
+{
+  "name": "Automated Job Application System",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -80,
+        -16
+      ],
+      "id": "7c7bf376-1acc-45f3-86b7-a6a51cb3a7ce",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "actorId": {
+          "__rl": true,
+          "value": "MXLpngmVpE8WTESQr",
+          "mode": "list",
+          "cachedResultName": "🚀 Indeed jobs scraper [PPR] (borderline/indeed-scraper)",
+          "cachedResultUrl": "https://console.apify.com/actors/MXLpngmVpE8WTESQr/input"
+        },
+        "customBody": "{\n    \"country\": \"in\",\n    \"enableUniqueJobs\": false,\n    \"includeSimilarJobs\": false,\n    \"location\": \"Hyderabad\",\n    \"maxRows\": 5,\n    \"query\": \"Ai engineer\"\n}",
+        "authentication": "apifyOAuth2Api"
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        144,
+        -16
+      ],
+      "id": "bccea5ce-5cbb-44a8-855c-f904930c4bab",
+      "name": "Run an Actor",
+      "credentials": {
+        "apifyOAuth2Api": {
+          "id": "KqC4mf089YR1IBlM",
+          "name": "Apify OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "Datasets",
+        "datasetId": "={{ $json.defaultDatasetId }}",
+        "options": {},
+        "authentication": "apifyOAuth2Api"
+      },
+      "type": "@apify/n8n-nodes-apify.apify",
+      "typeVersion": 1,
+      "position": [
+        832,
+        -16
+      ],
+      "id": "441727e6-4106-40fa-a3c4-369c37f8b5ef",
+      "name": "Get dataset items",
+      "credentials": {
+        "apifyOAuth2Api": {
+          "id": "KqC4mf089YR1IBlM",
+          "name": "Apify OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        608,
+        144
+      ],
+      "id": "96ab2283-c16f-4eee-8bed-a482f9d31e0d",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-5-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You're an intelligent bot rating how closely a job listing is to a candidates skill set, on a score of 10. Please add up all the points and create a total out of 10.\na) 4 points for my resume is an amazing fit for the job, 2 point for mostly matching\nb) 3 point if the job is paying over $25/hr, $4,000/month or $50,000/year\nc) 1 point for it being a remote position (should equal true)\ne) 1 point if the company offers benefits (any benefits)\nf) 1 point if it's full time (not contract or part-time)\nFor example:\nIf the job fits mostly, and pays over $25/hr, and is remote, but has no benefits and is not full-time, the total points would be: 6\n\nIf the job fits perfectly, but is under $50,000/year, isn't a remote position, has a few benefits, and isn't full-time, the total points would be: 5"
+            },
+            {
+              "content": "=Here's the job listing details:\nSalary: {{ $('Get dataset items').item.json.salary.salaryText ?? \"Not disclosed\" }}\nRemote: {{ $('Get dataset items').item.json.isRemote }}\nBenefits: {{ $('Get dataset items').item.json.benefits }}\nJob type/term: {{ $json.jobType[0] }} (i.e. part time, full time, contract etc)\n{{ $json.descriptionText }}\nHere is the candidates skill set:\nSAMPLE RESUME\nKaithala Akhiranandan\nHyderabad, Telangana, India\nlinkedin.com/in/akhiranandan-kaithala | Portfolio | GitHub\nkaithalaakhiranandan@gmail.com | @akhira.fx\nEducation\nACE Engineering College, Hyderabad Hyderabad, Telangana, India\nBachelor of Technology – Artificial Intelligence & Machine Learning 2023 – Present\n• Relevant Coursework: Programming Fundamentals, Artificial Intelligence & Machine Learning, Data Analysis,\nData Structures, Machine Learning Algorithms, Cloud Computing.\n• Actively building AI-driven SaaS applications, automation workflows, and scalable data engineering projects\nalongside academic coursework.\nExperience\nContent and Design Lead Jan 2026 – Mar 2026\nTEDx ACE Engineering College | Part-time Ghatkesar, Telangana, India\n• Led the creative workflow for TEDxACE Engineering College, coordinating content, branding, and visual\nstorytelling across multiple event campaigns.\n• Managed end-to-end video editing pipelines using Adobe After Effects, producing promotional trailers, event\nrecaps, teaser videos, and social media assets.\n• Collaborated with technical and creative teams to maintain consistent visual identity and improve audience\nengagement across digital platforms.\n• Optimized design and editing workflows, ensuring timely delivery of high-quality media content under tight event\ndeadlines.\nFreelance Video Editor Jul 2025 – Feb 2026\nWhop | Freelance Remote\n• Produced high-retention video content for creators, entrepreneurs, and brands focused on audience growth and\nengagement optimization.\n• Handled podcast editing, cinematic edits, motion graphics, subtitle synchronization, and content repurposing for\nsocial media platforms.\n• Worked closely with international clients remotely, managing multiple concurrent editing projects while maintaining\nquality and delivery timelines.\n• Created visually engaging storytelling edits inspired by movies and anime, strengthening personal branding and\ncreative communication skills.\nProjects\nStock Price Predictor Web App | Python, Flask, APIs Live Demo\n• Developed a stock market visualization web application using Python and Flask with live market data integration.\n• Implemented INR and USD currency support with interactive real-time financial graphs and trend analysis\ndashboards.\n• Integrated external APIs for real-time stock data fetching, enabling intuitive exploration of stock performance and\nmarket behavior.\nLoopCV AI | AI, Python, Resume Optimization, ATS\n• Built an autonomous AI-powered resume agent focused on ATS optimization and recruiter targeting strategies.\n• Implemented intelligent resume critique generation, keyword enhancement, formatting optimization, and role-based\ntailoring workflows.\n• Designed automated analysis systems to improve recruiter visibility, ATS matching scores, and resume\npersonalization efficiency.\nApplyFlow | n8n, AI Automation, Web Scraping\n• Developed a fully automated AI-driven job application pipeline using n8n orchestration and workflow automation\nsystems.\n• Integrated intelligent job filtering, ATS resume tailoring, automated form filling, and autonomous application\nsubmission workflows.\n• Implemented web scraping systems for collecting job listings from multiple platforms and filtering opportunities\nbased on relevance scoring.\nAI Chatbot | LLMs, n8n, MCP, Automation\n• Built AI-powered chatbots capable of running 24/7 using workflow automation and large language models.\n• Integrated business knowledge bases, APIs, and automation tools to handle customer queries and repetitive tasks\nautonomously.\n• Implemented memory, tool calling, and intelligent workflows to improve response quality and business productivity.\nTechnical Skills\nLanguages: Java, Python, NumPy, Pandas, Scikit-learn\nTechnical Skills: GitHub, MCP, Automation, Data Manipulation, Data Visualization, APIs, Flask, SQL, Workflow\nAutomation\nAI Tools: Anti Gravity, appify, Lovable, Claude, Make, Open Code, n8n, Minmax\nDesign & Editing: Graphic Design, Video Editing, Adobe After Effects, Motion Graphics, Content Editing\nCertifications & Training\nData Science Master Virtual Internship\nEduSkills Foundation in collaboration with ACE Engineering College\n∗ Worked on data preprocessing, exploratory data analysis, visualization, and machine learning workflows using\nPython.\n∗ Applied supervised and unsupervised machine learning algorithms to solve real-world analytical problems.\nPython Essentials 2 Jun 2026\nCisco Expires Jun 2027\n∗ Strengthened Python programming, object-oriented programming, modules, packages, and software development\npractices.\nCCNA: Enterprise Networking, Security, and Automation Jan 2026\nCisco Expires Jun 2027\n∗ Covered enterprise networking, network security, automation concepts, NAT, QoS, and infrastructure\nmanagement.\nBuilding with the Claude API Jun 2026\nAnthropic Credential ID: w9cfxsa3kx2f\n∗ Built AI applications using the Claude API with prompt engineering, Retrieval-Augmented Generation (RAG),\nand workflow automation techniques.\nAchievements\nHackerRank Java – 4 Star: Demonstrated strong proficiency in Java, object-oriented programming, algorithms,\nand advanced problem-solving concepts.\nTEDxACE Design Lead: Served as Content & Design Lead for TEDxACE Engineering College, contributing to\none of the institution’s flagship innovation and speaker events.\nAICTE Data Science Master Virtual Internship – Grade A: Successfully completed a 10-week\nAICTE-recognized Data Science internship supported by Altair and EduSkills Foundation.\nHubSpot Academy – Inbound Certified: Earned certification in inbound marketing methodology, customer\nengagement strategies, and flywheel business models.\nCore Expertise\nArtificial Intelligence • Machine Learning • Prompt Engineering • Agentic AI • LLMs • RAG • AI Automation •\nWorkflow Automation • n8n • MCP • Data Engineering • Data Analysis • REST APIs • Web Scraping • Flask •\nSQL • Git • SaaS Development • Video Editing"
+            },
+            {
+              "role": "assistant",
+              "content": "Please return JSON data structured the following way:\n{\n\"score\": 0\n}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        352,
+        -16
+      ],
+      "id": "43b6141d-97ad-4787-bbcb-f2a1c10a6da7",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "NFZqIxyzSwxhjju6",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-5-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You're an intelligent bot perfect at creating cover letters for a job. Please take the candidates resume and create a customized cover letter to the job."
+            },
+            {
+              "content": "=Here's the job listing details:\nTitle: {{$('Get dataset items').item.json.title }}\nDescription: [{ $('Get dataset items').item.json.descriptionText }}\nName: {{$('Get dataset items').item.json.companyName}}\nLocation: {{ $('Get dataset items').item.json.location }}\nHere is the candidates skill set:\nSAMPLE RESUME\nKaithala Akhiranandan\nHyderabad, Telangana, India\nlinkedin.com/in/akhiranandan-kaithala | Portfolio | GitHub\nkaithalaakhiranandan@gmail.com | @akhira.fx\nEducation\nACE Engineering College, Hyderabad Hyderabad, Telangana, India\nBachelor of Technology – Artificial Intelligence & Machine Learning 2023 – Present\n• Relevant Coursework: Programming Fundamentals, Artificial Intelligence & Machine Learning, Data Analysis,\nData Structures, Machine Learning Algorithms, Cloud Computing.\n• Actively building AI-driven SaaS applications, automation workflows, and scalable data engineering projects\nalongside academic coursework.\nExperience\nContent and Design Lead Jan 2026 – Mar 2026\nTEDx ACE Engineering College | Part-time Ghatkesar, Telangana, India\n• Led the creative workflow for TEDxACE Engineering College, coordinating content, branding, and visual\nstorytelling across multiple event campaigns.\n• Managed end-to-end video editing pipelines using Adobe After Effects, producing promotional trailers, event\nrecaps, teaser videos, and social media assets.\n• Collaborated with technical and creative teams to maintain consistent visual identity and improve audience\nengagement across digital platforms.\n• Optimized design and editing workflows, ensuring timely delivery of high-quality media content under tight event\ndeadlines.\nFreelance Video Editor Jul 2025 – Feb 2026\nWhop | Freelance Remote\n• Produced high-retention video content for creators, entrepreneurs, and brands focused on audience growth and\nengagement optimization.\n• Handled podcast editing, cinematic edits, motion graphics, subtitle synchronization, and content repurposing for\nsocial media platforms.\n• Worked closely with international clients remotely, managing multiple concurrent editing projects while maintaining\nquality and delivery timelines.\n• Created visually engaging storytelling edits inspired by movies and anime, strengthening personal branding and\ncreative communication skills.\nProjects\nStock Price Predictor Web App | Python, Flask, APIs Live Demo\n• Developed a stock market visualization web application using Python and Flask with live market data integration.\n• Implemented INR and USD currency support with interactive real-time financial graphs and trend analysis\ndashboards.\n• Integrated external APIs for real-time stock data fetching, enabling intuitive exploration of stock performance and\nmarket behavior.\nLoopCV AI | AI, Python, Resume Optimization, ATS\n• Built an autonomous AI-powered resume agent focused on ATS optimization and recruiter targeting strategies.\n• Implemented intelligent resume critique generation, keyword enhancement, formatting optimization, and role-based\ntailoring workflows.\n• Designed automated analysis systems to improve recruiter visibility, ATS matching scores, and resume\npersonalization efficiency.\nApplyFlow | n8n, AI Automation, Web Scraping\n• Developed a fully automated AI-driven job application pipeline using n8n orchestration and workflow automation\nsystems.\n• Integrated intelligent job filtering, ATS resume tailoring, automated form filling, and autonomous application\nsubmission workflows.\n• Implemented web scraping systems for collecting job listings from multiple platforms and filtering opportunities\nbased on relevance scoring.\nAI Chatbot | LLMs, n8n, MCP, Automation\n• Built AI-powered chatbots capable of running 24/7 using workflow automation and large language models.\n• Integrated business knowledge bases, APIs, and automation tools to handle customer queries and repetitive tasks\nautonomously.\n• Implemented memory, tool calling, and intelligent workflows to improve response quality and business productivity.\nTechnical Skills\nLanguages: Java, Python, NumPy, Pandas, Scikit-learn\nTechnical Skills: GitHub, MCP, Automation, Data Manipulation, Data Visualization, APIs, Flask, SQL, Workflow\nAutomation\nAI Tools: Anti Gravity, appify, Lovable, Claude, Make, Open Code, n8n, Minmax\nDesign & Editing: Graphic Design, Video Editing, Adobe After Effects, Motion Graphics, Content Editing\nCertifications & Training\nData Science Master Virtual Internship\nEduSkills Foundation in collaboration with ACE Engineering College\n∗ Worked on data preprocessing, exploratory data analysis, visualization, and machine learning workflows using\nPython.\n∗ Applied supervised and unsupervised machine learning algorithms to solve real-world analytical problems.\nPython Essentials 2 Jun 2026\nCisco Expires Jun 2027\n∗ Strengthened Python programming, object-oriented programming, modules, packages, and software development\npractices.\nCCNA: Enterprise Networking, Security, and Automation Jan 2026\nCisco Expires Jun 2027\n∗ Covered enterprise networking, network security, automation concepts, NAT, QoS, and infrastructure\nmanagement.\nBuilding with the Claude API Jun 2026\nAnthropic Credential ID: w9cfxsa3kx2f\n∗ Built AI applications using the Claude API with prompt engineering, Retrieval-Augmented Generation (RAG),\nand workflow automation techniques.\nAchievements\nHackerRank Java – 4 Star: Demonstrated strong proficiency in Java, object-oriented programming, algorithms,\nand advanced problem-solving concepts.\nTEDxACE Design Lead: Served as Content & Design Lead for TEDxACE Engineering College, contributing to\none of the institution’s flagship innovation and speaker events.\nAICTE Data Science Master Virtual Internship – Grade A: Successfully completed a 10-week\nAICTE-recognized Data Science internship supported by Altair and EduSkills Foundation.\nHubSpot Academy – Inbound Certified: Earned certification in inbound marketing methodology, customer\nengagement strategies, and flywheel business models.\nCore Expertise\nArtificial Intelligence • Machine Learning • Prompt Engineering • Agentic AI • LLMs • RAG • AI Automation •\nWorkflow Automation • n8n • MCP • Data Engineering • Data Analysis • REST APIs • Web Scraping • Flask •\nSQL • Git • SaaS Development • Video Editing"
+            },
+            {
+              "role": "assistant",
+              "content": "Please return JSON data structured the following way:\n{\n\"cover_letter\": \"\"\n}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        1072,
+        -16
+      ],
+      "id": "47e2cf3b-6011-4583-b830-f650a1eed5bd",
+      "name": "Message a model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "NFZqIxyzSwxhjju6",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1svX87QqUd3QhM-5eDNGcjhPHjvcQBJZejOTKcxgCFv0",
+          "mode": "list",
+          "cachedResultName": "Job Listings Database",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1svX87QqUd3QhM-5eDNGcjhPHjvcQBJZejOTKcxgCFv0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1svX87QqUd3QhM-5eDNGcjhPHjvcQBJZejOTKcxgCFv0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Job Description": "={{ $('Get dataset items').item.json.descriptionText }}",
+            "Title": "={{ $('Get dataset items').item.json.title }}",
+            "Platform": "Indeed",
+            "Company Name": "={{ $('Get dataset items').item.json.companyName }}",
+            "Cover Letter": "={{ $json.output[0].content[0].text }}",
+            "Salary": "={{ $('Get dataset items').item.json.salary.salaryText ?? \"Not disclosed\" }}",
+            "City": "={{ $('Get dataset items').item.json.location ? $('Get dataset items').item.json.location.city : 'Not specified' }}",
+            "Expired": "={{ $('Get dataset items').item.json.expired }}",
+            "Remote": "={{ $('Get dataset items').item.json.isRemote }}",
+            "Rating": "={{ JSON.parse($('Message a model').item.json.output[0].content[0].text).score }}",
+            "Date": "={{ $('Get dataset items').item.json.datePublished }}",
+            "Link": "={{ $('Get dataset items').item.json.jobUrl }}",
+            "Status": "To Do"
+          },
+          "matchingColumns": [
+            "Link"
+          ],
+          "schema": [
+            {
+              "id": "Title",
+              "displayName": "Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Job Description",
+              "displayName": "Job Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Platform",
+              "displayName": "Platform",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Link",
+              "displayName": "Link",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Rating",
+              "displayName": "Rating",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Cover Letter",
+              "displayName": "Cover Letter",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Salary",
+              "displayName": "Salary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "City",
+              "displayName": "City",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Expired",
+              "displayName": "Expired",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Remote",
+              "displayName": "Remote",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1376,
+        -16
+      ],
+      "id": "a1de6a2d-799a-4828-a2cb-11d2fea1b034",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "tfkCD1buurQTxXjw",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Run an Actor": [
+      {
+        "json": {
+          "id": "rP5sS7Pg5JXij2FHI",
+          "actId": "MXLpngmVpE8WTESQr",
+          "userId": "M1HsdTVksXLWPXFR7",
+          "startedAt": "2026-07-12T16:50:03.259Z",
+          "finishedAt": "2026-07-12T16:50:30.078Z",
+          "status": "SUCCEEDED",
+          "meta": {
+            "origin": "API",
+            "userAgent": "n8n"
+          },
+          "stats": {
+            "inputBodyLen": 125,
+            "migrationCount": 0,
+            "rebootCount": 0,
+            "restartCount": 0,
+            "durationMillis": 26716,
+            "resurrectCount": 0,
+            "runTimeSecs": 26.716,
+            "metamorph": 0,
+            "computeUnits": 0.0037105555555555555,
+            "memAvgBytes": 67588842.00531942,
+            "memMaxBytes": 72564736,
+            "memCurrentBytes": 0,
+            "cpuAvgUsage": 1.6448776468633217,
+            "cpuMaxUsage": 60.064578313253016,
+            "cpuCurrentUsage": 0,
+            "netRxBytes": 88108,
+            "netTxBytes": 34868
+          },
+          "options": {
+            "build": "0.0.171",
+            "timeoutSecs": 3600,
+            "memoryMbytes": 512,
+            "maxItems": 999,
+            "maxTotalChargeUsd": 4.999999,
+            "isMaxTotalChargeUsdSetByUser": false,
+            "diskMbytes": 2048
+          },
+          "buildId": "UCY5uhffSFN6xd3vK",
+          "exitCode": 0,
+          "defaultKeyValueStoreId": "JZ2fHpoccXlV3XRxZ",
+          "defaultDatasetId": "XmqcFhIvyi2Nv9PxF",
+          "defaultRequestQueueId": "xN5zLKL4sPTTFnoDh",
+          "storageIds": {
+            "keyValueStores": {
+              "default": "JZ2fHpoccXlV3XRxZ"
+            },
+            "datasets": {
+              "default": "XmqcFhIvyi2Nv9PxF"
+            },
+            "requestQueues": {
+              "default": "xN5zLKL4sPTTFnoDh"
+            }
+          },
+          "pricingInfo": {
+            "pricingModel": "PAY_PER_EVENT",
+            "createdAt": "2026-02-26T08:01:12.129Z",
+            "startedAt": "2026-02-26T08:01:12.129Z",
+            "apifyMarginPercentage": 0.2,
+            "isPriceChangeNotificationSuppressed": true,
+            "reasonForChange": "Migration from Pay Per Result to Pay Per Event with apify-default-dataset-item event",
+            "forceContainsSignificantPriceChange": false,
+            "pricingPerEvent": {
+              "actorChargeEvents": {
+                "apify-default-dataset-item": {
+                  "eventTitle": "job",
+                  "eventDescription": "Single job in the default dataset.",
+                  "isPrimaryEvent": true,
+                  "eventPriceUsd": 0.005
+                }
+              }
+            }
+          },
+          "chargedEventCounts": {
+            "apify-default-dataset-item": 5
+          },
+          "platformUsageBillingModel": "DEVELOPER",
+          "accountedChargedEventCounts": {
+            "apify-default-dataset-item": 5
+          },
+          "standby": null,
+          "integrationTracking": {
+            "platform": "n8n",
+            "appId": null,
+            "isAiTool": false
+          },
+          "generalAccess": "FOLLOW_USER_SETTING",
+          "buildNumber": "0.0.171",
+          "containerUrl": "https://2jvp1xodnvfl.runs.apify.net",
+          "usageTotalUsd": 0.025,
+          "consoleUrl": "https://console.apify.com/view/runs/rP5sS7Pg5JXij2FHI"
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ],
+    "Message a model": [
+      {
+        "json": {
+          "output": [
+            {
+              "id": "msg_0e912b7ebf57d549006a565c2309c48197ab0a9f3da530c254",
+              "type": "message",
+              "status": "completed",
+              "content": [
+                {
+                  "type": "output_text",
+                  "annotations": [],
+                  "logprobs": [],
+                  "text": "{\n  \"cover_letter\": \"Dear Hiring Manager,\\n\\nI am excited about the Engineer I, Agentic Solutions role at LPL. My background in AI/ML (B.Tech), hands-on projects building RAG pipelines, agentic chatbots, and autonomous AI workflows (n8n, LLM integrations, retrieval, tool calling, and memory) aligns well with the core technical goals of your team. I have built production-focused prototypes (stock predictor web app, LoopCV AI, ApplyFlow) using Python, Flask, APIs, and automation frameworks, and I hold practical experience with Claude API and prompt/RAG engineering. I’m eager to apply and deepen my skills in enterprise-grade agentic systems, model governance, and cloud-native MLOps within a finance-focused, compliance-driven environment.\\n\\nWhile I have direct experience in agentic AI, RAG, LLM integrations, and automation, my resume does not show extensive production experience with the full AWS stack (SageMaker/Bedrock/ECS/EKS/Lambda) or formal MLOps tooling like Terraform/Kubernetes in a commercial setting—areas I am highly motivated to grow into quickly.\\n\\nScore breakdown (per your rubric):\\n- Fit: Mostly matching = 2 points\\n- Compensation: Not disclosed / below threshold = 0 points\\n- Remote: false = 0 points\\n- Benefits: not listed = 0 points\\n- Full-time: yes = 1 point\\n\\nTotal: 3/10\\n\\nThank you for considering my application. I welcome the opportunity to discuss how my agentic AI and automation experience can contribute to LPL’s AI platform and roadmap.\\n\\nSincerely,\\nKaithala Akhiranandan\"\n}"
+                }
+              ],
+              "role": "assistant"
+            }
+          ]
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run an Actor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run an Actor": {
+      "main": [
+        [
+          {
+            "node": "Get dataset items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get dataset items": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Message a model1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model1": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "c380d50c-2692-4c7c-83bb-438489ac7509",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2bc3bb82a9457983328d968e6d06020a2a2399ff7436d928a4682f682e41a34c"
+  },
+  "nodeGroups": [],
+  "id": "mKnNul6h2okE1bcS",
+  "tags": []
+}
