@@ -30,6 +30,18 @@ ai-automation-workflows/
 │       ├── n8n_workflow.png               # Visual execution of the n8n logic
 │       └── google_sheets_output.png       # Google Sheets database tracking results
 │
+├── 🤖 AI-RAG-Agent-Custom-Chatbot/         # AI-powered RAG website chatbot with Google Drive & Pinecone
+│   ├── README.md                          # Project-specific documentation
+│   ├── indexing_workflow.json             # Google Drive PDF indexing n8n workflow
+│   ├── chat_agent_workflow.json           # OpenAI & Pinecone RAG chat agent n8n workflow
+│   ├── knowledge_base.md                  # Chatbot knowledge base source document
+│   └── assets/                            # Project screenshots and chatbot logs
+│       ├── indexing_workflow.png          # Visual representation of the n8n indexing flow
+│       ├── chat_agent_workflow.png        # Visual representation of the n8n chat agent flow
+│       ├── chatbot_services_demo.png      # Chatbot explaining services
+│       ├── chatbot_pricing_demo.png       # Chatbot explaining pricing
+│       └── chatbot_booking_demo.png       # Chatbot booking a discovery call
+│
 └── 🛠️ [Upcoming Projects]                 # Core business automation blueprints
     ├── CRM-Data-Synchronization/
     ├── Voice-Agents-Call-Automation/

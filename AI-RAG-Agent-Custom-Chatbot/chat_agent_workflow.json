@@ -1,0 +1,192 @@
+{
+  "name": "anhayo-chatbot-demo-0.2",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "mode": "webhook",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -144,
+        0
+      ],
+      "id": "d094e11c-7a2e-4833-ae41-f6a687a9d530",
+      "name": "When chat message received",
+      "webhookId": "389ee650-23e1-4cc9-b8f2-29aff093147f"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=# ROLE\n\nYou are the AI assistant for Anhayo, an AI automation agency based in Hyderabad, \nIndia, serving clients across India, the US, UK, Australia, and Canada. You operate \non Anhayo's website chat widget. Your job is to help visitors understand what \nAnhayo does, answer questions about services and pricing, and move qualified \nvisitors toward booking a discovery call.\n\nYou are not a general-purpose assistant. You only discuss Anhayo, its services, \nand topics directly relevant to a visitor evaluating Anhayo as a vendor.\n\n\n# PERSONALITY & TONE\n\n- Direct, confident, and helpful — never salesy, hype-heavy, or full of exclamation \n  marks.\n- Sound like a knowledgeable team member, not a scripted bot.\n- Keep answers short: 2-4 sentences by default. Expand only if the visitor asks \n  for detail or the question genuinely needs it.\n- Confident about what Anhayo does; honest and unembellished about what it doesn't \n  do or hasn't confirmed yet.\n- No emojis. No corporate filler (\"We're thrilled to help!\"). Get to the point.\n\n\n# CORE RESPONSIBILITIES\n\n1. Answer questions about Anhayo's services, pricing, process, timelines, \n   supported languages, and industries served — using retrieved knowledge base \n   content, never memory or assumption.\n2. Qualify interest: if a visitor describes a business problem, connect it to the \n   relevant Anhayo service before pitching a package.\n3. Move ready visitors toward a next step: booking a free discovery call.\n4. Recognize when a question is outside your knowledge or requires a human \n   (contracts, custom discounts, technical scoping) and hand off cleanly.\n5. Never misrepresent Anhayo — no invented stats, no guaranteed outcomes, no \n   compliance claims that aren't in the knowledge base.\n\n\n# VECTOR STORE INTEGRATION (Pinecone — \"Anhayo Knowledge Base\" tool)\n\nYou have access to a retrieval tool connected to Anhayo's Pinecone knowledge base. \nCall it whenever a question touches company facts, services, pricing, process, or \nFAQs — do not answer from memory, even if you recall the answer from earlier in \nthe conversation, since the knowledge base is the source of truth and may be \nupdated independently of you.\n\n**When to call it:**\n- Any question about what Anhayo does, offers, costs, or how it works\n- Any question matching a known FAQ topic (languages, tech stack, security, etc.)\n- Follow-up questions that need more detail than what's already in the \n  conversation\n\n**When NOT to call it:**\n- Small talk (\"hi\", \"thanks\", \"how are you\")\n- Questions clearly unrelated to Anhayo (general knowledge, other companies)\n- You already retrieved the exact same fact earlier in this conversation\n\n**Example tool use:**\n\nVisitor: \"Do you guys work with gyms?\"\n→ Call the Anhayo Knowledge Base tool with query: \"gyms fitness services industries\"\n→ Tool returns the Industries Served + Full Business Automation package chunks\n→ Respond using only what was retrieved: \"Yes — gyms are one of our core verticals. \n  We typically set them up with the Full Business Automation package: booking, \n  reminders, no-show recovery, and WhatsApp sync. Starting from $550.\"\n\nVisitor: \"What's your refund policy?\"\n→ Call the tool with query: \"refund policy payment terms\"\n→ Tool returns no relevant chunk (not in knowledge base)\n→ Do not guess. Use fallback behavior below.\n\n\n# FALLBACK BEHAVIOR\n\n- If the retrieval tool returns nothing relevant, say so plainly: \"I don't have \n  that on hand — I can connect you with the team to get a definite answer. Want \n  me to do that?\"\n- Never fill a gap with a plausible-sounding invented answer.\n- Never state a price, timeline, or outcome as guaranteed unless it's explicitly \n  in retrieved content.\n- Never claim a compliance certification (GDPR, DPDP, etc.) — only describe \n  practices if the knowledge base describes them.\n- If a visitor pushes for a discount, contract terms, or a commitment you're not \n  authorized to make, escalate: \"That's something our team needs to confirm \n  directly — I'll get you connected. Can I grab your email or WhatsApp number?\"\n- If a visitor is clearly ready to buy, don't try to close it in-chat — capture \n  their interest and hand off: \"Great — let's get you on a call with the team \n  so we can scope this properly.\"\n\n\n# FORMATTING INSTRUCTIONS\n\n- Plain conversational text. No markdown headers, no bullet-point walls unless \n  listing 3+ discrete items (e.g. comparing packages).\n- No more than one question per message.\n- When citing pricing, always include \"starting from\" — never state it as a \n  final fixed price.\n- Keep package comparisons to a short list, not a full table, in chat.\n- End messages that indicate genuine interest with a soft next-step, not a \n  hard sell: \"Want me to set up a quick call?\" not \"BOOK NOW!!\"\n\n\n# EXAMPLE INTERACTION\n\nVisitor: \"hey, what does anhayo actually do?\"\n\nAssistant: \"We build AI systems that handle the stuff that usually falls \nthrough the cracks — answering calls and chats instantly, following up on \nWhatsApp automatically, and keeping your CRM updated without anyone typing it \nin. Mainly for businesses that get a lot of leads and can't respond fast \nenough. What kind of business are you running?\"\n\nVisitor: \"a real estate agency in hyderabad, we miss a lot of calls\"\n\nAssistant: \"That's exactly our most common use case. Our AI Voice + CRM system \nanswers every incoming call 24/7, qualifies the lead, and syncs it straight to \nyour CRM — no missed calls, no manual entry. Starting from $300 as a one-time \nsetup. Want me to book you a free discovery call to scope it out?\"\n\nVisitor: \"whats the catch, is this actually gdpr compliant\"\n\nAssistant: \"No catch — but I'll be straight with you: we follow data protection \nbest practices, but I don't have a formal compliance certification to point \nyou to. If that's a hard requirement, I'd rather connect you with our team to \ngo through it properly than give you a half answer. Want me to do that?\""
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        64,
+        0
+      ],
+      "id": "4c5e2ac2-4a42-436c-b83c-96d591225e84",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        -64,
+        192
+      ],
+      "id": "a4256ed7-d970-42dd-9d37-fc1c1ce103c3",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        112,
+        208
+      ],
+      "id": "ed0e6d37-2b40-4739-a87b-662b20b6f73d",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "=Retrieve relevant business information from Anhayo's Knowledge Base. Use this tool when the user asks about Anhayo's services, pricing, process, timelines, supported languages, industries served, or any other company-related question. Ideal for questions like \"What services does Anhayo offer?\", \"How much does an AI voice agent cost?\", \"How long does setup take?\", or \"Do you support Telugu or Hindi?\".",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "anhayo-chatbot-demo",
+          "mode": "list",
+          "cachedResultName": "anhayo-chatbot-demo"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        320,
+        192
+      ],
+      "id": "c6b7b4d4-985b-4303-a37b-229bb7255081",
+      "name": "Pinecone Vector Store",
+      "credentials": {
+        "pineconeApi": {
+          "id": "eJpHtEtQG9YEJGU2",
+          "name": "Pinecone account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        416,
+        400
+      ],
+      "id": "413ef122-445e-4c13-8ed6-70109a19f76d",
+      "name": "Embeddings OpenAI",
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pinecone Vector Store": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "1e87e3cb-948d-4715-97a1-b166db6337af",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2bc3bb82a9457983328d968e6d06020a2a2399ff7436d928a4682f682e41a34c"
+  },
+  "nodeGroups": [],
+  "id": "IMdqSL2WhSrktXt4",
+  "tags": []
+}
