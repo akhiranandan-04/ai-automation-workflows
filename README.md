@@ -40,6 +40,7 @@ ai-automation-workflows/
 │       ├── chat_agent_workflow.png        # Visual representation of the n8n chat agent flow
 │       ├── chatbot_services_demo.png      # Chatbot explaining services
 │       ├── chatbot_pricing_demo.png       # Chatbot explaining pricing
+│       ├── chatbot_pricing_details_demo.png # Chatbot explaining pricing details
 │       └── chatbot_booking_demo.png       # Chatbot booking a discovery call
 │
 └── 🛠️ [Upcoming Projects]                 # Core business automation blueprints
