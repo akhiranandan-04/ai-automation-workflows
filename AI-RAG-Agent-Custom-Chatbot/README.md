@@ -23,15 +23,12 @@ This workflow handles user queries from the website's chat widget. The AI Agent 
 ### 3. Live Chatbot Interactions
 Here is the chatbot in action on the Anhayo homepage, demonstrating services list retrieval, pricing packages, detailed scoping context, and automated booking:
 
-````carousel
-![Services Retrieval](assets/chatbot_services_demo.png)
-<!-- slide -->
-![Pricing Packages](assets/chatbot_pricing_demo.png)
-<!-- slide -->
-![Detailed Scoping](assets/chatbot_pricing_details_demo.png)
-<!-- slide -->
-![Discovery Call Booking](assets/chatbot_booking_demo.png)
-````
+<p align="center">
+  <img src="assets/chatbot_services_demo.png" width="24%" alt="Services Retrieval" />
+  <img src="assets/chatbot_pricing_demo.png" width="24%" alt="Pricing Packages" />
+  <img src="assets/chatbot_pricing_details_demo.png" width="24%" alt="Detailed Scoping" />
+  <img src="assets/chatbot_booking_demo.png" width="24%" alt="Discovery Call Booking" />
+</p>
 
 ---
 
