@@ -43,6 +43,12 @@ ai-automation-workflows/
 │       ├── chatbot_pricing_details_demo.png # Chatbot explaining pricing details
 │       └── chatbot_booking_demo.png       # Chatbot booking a discovery call
 │
+├── 🏃‍♂️ AI Fitness Coach Strava Data Analysis and Personalized Training Insights/ # AI-powered Triathlon & Fitness Coach (Strava Insights)
+│   ├── README.md                          # Project-specific documentation
+│   ├── workflow.json                      # Importable n8n workflow file
+│   └── assets/                            # Project screenshots and diagrams
+│       └── n8n_workflow.png               # Visual representation of the n8n logic
+│
 └── 🛠️ [Upcoming Projects]                 # Core business automation blueprints
     ├── CRM-Data-Synchronization/
     ├── Voice-Agents-Call-Automation/
